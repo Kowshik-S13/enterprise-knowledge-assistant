@@ -1,0 +1,22 @@
+{"query": "How many vacation days do I get each year?", "source": "employee-handbook.md", "sections": ["Paid Time Off"], "kind": "paraphrase"}
+{"query": "time off for a new baby", "source": "employee-handbook.md", "sections": ["Parental Leave"], "kind": "paraphrase"}
+{"query": "Can I work from home some days?", "source": "employee-handbook.md", "sections": ["Remote and Hybrid Work"], "kind": "paraphrase"}
+{"query": "budget for a laptop and monitor", "source": "employee-handbook.md", "sections": ["Equipment Allowance"], "kind": "paraphrase"}
+{"query": "daily food allowance when travelling abroad", "source": "employee-handbook.md", "sections": ["Expenses and Travel"], "kind": "paraphrase"}
+{"query": "money for courses and conferences", "source": "employee-handbook.md", "sections": ["Learning and Development"], "kind": "paraphrase"}
+{"query": "When do performance reviews happen?", "source": "employee-handbook.md", "sections": ["Performance Reviews"], "kind": "keyword"}
+{"query": "What should I do if I am ill and cannot come in?", "source": "employee-handbook.md", "sections": ["Sick Leave"], "kind": "paraphrase"}
+{"query": "Q3 2026 total revenue", "source": "financials-fy2026.md", "sections": ["Revenue by Quarter"], "kind": "keyword"}
+{"query": "How many robots did we ship?", "source": "financials-fy2026.md", "sections": ["Units Shipped"], "kind": "paraphrase"}
+{"query": "gross margin and operating profit", "source": "financials-fy2026.md", "sections": ["Profitability"], "kind": "keyword"}
+{"query": "What do we expect for the fourth quarter?", "source": "financials-fy2026.md", "sections": ["Outlook"], "kind": "paraphrase"}
+{"query": "NR-200X payload", "source": "product-nr200.md", "sections": ["Key Specifications"], "kind": "keyword"}
+{"query": "How long is the battery covered?", "source": "product-nr200.md", "sections": ["Warranty and Support"], "kind": "paraphrase"}
+{"query": "What does fault E-217 mean?", "source": "product-nr200.md", "sections": ["Error Codes"], "kind": "keyword"}
+{"query": "How often should the robots be serviced?", "source": "product-nr200.md", "sections": ["Maintenance"], "kind": "paraphrase"}
+{"query": "Is the robot safe to use around people?", "source": "product-nr200.md", "sections": ["Safety"], "kind": "paraphrase"}
+{"query": "price of the fleet management software", "source": "product-nr200.md", "sections": ["Software"], "kind": "paraphrase"}
+{"query": "Can I paste customer data into an external chatbot?", "source": "security-policy.md", "sections": ["Use of AI Tools", "Data Classification"], "kind": "paraphrase"}
+{"query": "report a lost laptop", "source": "security-policy.md", "sections": ["Devices", "Incident Reporting"], "kind": "keyword"}
+{"query": "password and two-factor rules", "source": "security-policy.md", "sections": ["Accounts and Authentication"], "kind": "paraphrase"}
+{"query": "What counts as confidential information?", "source": "security-policy.md", "sections": ["Data Classification"], "kind": "paraphrase"}

@@ -1,0 +1,49 @@
+# Full local stack: API + demo UI + Postgres (durable checkpoints and long-term memory).
+#   cp .env.example .env   # add GOOGLE_API_KEY (free) and an ATLAS_API_KEYS value
+#   docker compose up --build
+# API docs: http://localhost:8000/docs   ·   UI: http://localhost:8501
+
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      ATLAS_PERSISTENCE: postgres
+      ATLAS_POSTGRES_URL: postgresql://atlas:atlas@postgres:5432/atlas
+      ATLAS_CORS_ORIGINS: http://localhost:8501
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ui:
+    build: .
+    command: ["streamlit", "run", "ui/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]
+    environment:
+      ATLAS_API_URL: http://api:8000
+      ATLAS_UI_API_KEY: ${ATLAS_UI_API_KEY:-}
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    healthcheck:
+      disable: true
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: atlas
+      POSTGRES_DB: atlas
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

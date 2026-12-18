@@ -1,0 +1,96 @@
+[project]
+name = "enterprise-knowledge-assistant"
+version = "1.0.0"
+description = "Production-grade LangGraph agent: web search, calculator and document RAG tools, short- and long-term memory, and human-in-the-loop approval."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "langgraph>=1.2,<2",
+    "langgraph-checkpoint-sqlite>=3.1",
+    "langchain-core>=1.8,<2",
+    "langchain-anthropic>=1.7.12,<2",
+    "langchain-text-splitters>=1.1",
+    "anthropic>=2.11",
+    "fastapi>=0.165",
+    "uvicorn[standard]>=0.54",
+    "sse-starlette>=3.7",
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16",
+    "structlog>=26.1",
+    "prometheus-client>=0.26",
+    "rank-bm25>=0.2.2",
+    "numpy>=2.0",
+    "pypdf>=7.1",
+    "ddgs>=9.16",
+    "tavily-python>=0.8",
+    "aiosqlite>=0.22",
+    "httpx>=0.28",
+    "typer>=0.29",
+    "rich>=15.0",
+    "langchain-google-genai>=4.5.3",
+    "langchain-openai>=1.8.5",
+    "mcp>=2.3.0",
+]
+
+[project.optional-dependencies]
+# Hybrid retrieval: adds dense embeddings (ONNX, CPU-only) next to BM25.
+dense = ["fastembed>=0.7"]
+# Production persistence: Postgres checkpointer + long-term memory store.
+postgres = ["langgraph-checkpoint-postgres>=3.0", "psycopg[binary,pool]>=3.2"]
+# Demo chat UI.
+ui = ["streamlit>=1.50"]
+dev = [
+    "pytest>=9.0",
+    "pytest-asyncio>=1.5",
+    "pytest-cov>=7.0",
+    "ruff>=0.17",
+    "mypy>=2.4",
+]
+
+[project.scripts]
+atlas = "atlas.cli:app"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/atlas"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra -q"
+filterwarnings = ["ignore::DeprecationWarning:ddgs.*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "ASYNC", "S", "RUF"]
+ignore = [
+    "S101",   # assert is fine in tests
+    "RUF001", # ambiguous unicode in strings (we use typographic quotes in prompts)
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["atlas", "evals", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B011"]
+"evals/**" = ["S"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+ignore_missing_imports = true
+files = ["src/atlas"]

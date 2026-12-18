@@ -1,0 +1,38 @@
+name: Evals
+
+# Runs the agent against the real model (free-tier quota or paid credits): nightly + on demand.
+# Set the repository variable ATLAS_PROVIDER (gemini | groq | anthropic) and that provider's key secret.
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      judge:
+        description: "Also grade answers with an LLM judge"
+        type: boolean
+        default: true
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ATLAS_PROVIDER: ${{ vars.ATLAS_PROVIDER || 'gemini' }}
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Run evaluation suite
+        run: uv run python -m evals.run_evals ${{ (github.event_name == 'schedule' || inputs.judge) && '--judge' || '' }} --min-pass-rate 0.8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: evals/results/
