@@ -286,7 +286,7 @@ To use it from Claude Desktop or Claude Code, add a server entry that runs
   API return a run id. SSE then subscribes to run events.
 * **Cost control:** effort per route, prompt caching, compaction threshold, step budget; the
   eval suite reports cost per case so changes can be compared.
-* **Quality gates:** unit tests on every push, the eval suite nightly with a minimum pass rate.
+* **Quality gates:** unit tests on every push, the eval suite on demand (it calls the real model) with a minimum pass rate.
 
 ## 10. Testing strategy
 

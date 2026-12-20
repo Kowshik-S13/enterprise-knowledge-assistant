@@ -1,10 +1,9 @@
 name: Evals
 
-# Runs the agent against the real model (free-tier quota or paid credits): nightly + on demand.
+# Runs the agent against the real model (free-tier quota or paid credits), on demand only:
+# Actions tab -> Evals -> Run workflow. Not scheduled, so it only runs when you start it.
 # Set the repository variable ATLAS_PROVIDER (gemini | groq | anthropic) and that provider's key secret.
 on:
-  schedule:
-    - cron: "0 3 * * *"
   workflow_dispatch:
     inputs:
       judge:
@@ -30,7 +29,7 @@ jobs:
           enable-cache: true
       - run: uv sync --frozen
       - name: Run evaluation suite
-        run: uv run python -m evals.run_evals ${{ (github.event_name == 'schedule' || inputs.judge) && '--judge' || '' }} --min-pass-rate 0.8
+        run: uv run python -m evals.run_evals ${{ inputs.judge && '--judge' || '' }} --min-pass-rate 0.8
       - uses: actions/upload-artifact@v4
         if: always()
         with:

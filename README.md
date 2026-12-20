@@ -204,7 +204,7 @@ doesn't have the project installed; the suite then stops with a message saying s
 * **Evals** ([evals/](evals/)) run the real agent on labelled questions and score **tool
   selection**, **answer correctness** (regex checks), **forbidden behaviour** (e.g. obeying an
   injected instruction) and, optionally, **LLM-as-judge** grades for correctness, groundedness
-  and helpfulness — plus latency and cost per case. CI runs them nightly.
+  and helpfulness — plus latency and cost per case. Run them in CI on demand (Actions → Evals → Run workflow).
 
 ## Project layout
 

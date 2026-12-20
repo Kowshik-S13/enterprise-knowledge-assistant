@@ -220,7 +220,7 @@ the provider is tested at the wire level: the real SDK runs against a mocked HTT
 replays streaming events, and I assert on the exact JSON sent. That test caught a real bug, a
 LangChain parser silently dropping a block the API requires on replay. Model quality is a
 separate concern measured by an eval suite against the real model, with a pass-rate gate in
-CI that runs nightly, because it costs money.
+CI that I run on demand rather than on every push, because it uses real API quota.
 
 ### System design
 
